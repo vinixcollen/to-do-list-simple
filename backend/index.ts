@@ -8,7 +8,14 @@ import cors from "cors"
 const app = express();
 
 app.use(express.json())
-app.use(cors())
+
+const frontend_url = ["http://localhost:3000"]
+if (process.env.FRONTEND_URL) {
+    frontend_url.push(process.env.FRONTEND_URL)
+}
+app.use(cors({
+    origin: frontend_url
+}))
 
 const createTodoSchema = z.object({
     title: z.string().trim().min(1),
@@ -108,6 +115,7 @@ app.delete("/todos/:id", async (req, res) => {
     }
 })
 
-app.listen(3001, () => {
-    console.log(`Listening at port http://localhost:3001/`)
+const PORT = Number(process.env.PORT) || 3001
+app.listen(PORT, () => {
+    console.log(`Listening at port http://localhost:${PORT}/`)
 })
