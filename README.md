@@ -14,7 +14,7 @@ This application was developed as a personal portfolio project to gain hands-on 
 
 ## Screenshot
 
-![Today's Task application screenshot](../screenshots/todo-app.png)
+![Today's Task application screenshot](./screenshots/todo-app.png)
 
 ## Features
 
