@@ -4,6 +4,8 @@ import TodoForm from "../components/TodoForm"
 import TodoList from "../components/TodoList"
 import type {Todo} from "../types/todo"
 
+const BACKEND_URL = process.env.NEXT_PUBLIC_BACKEND_URL || "http://localhost:3001"
+
 export default function Home() {
   // State
   const [title, setTitle] = useState("")
@@ -14,7 +16,7 @@ export default function Home() {
   useEffect(() => {
     async function fetchTodos() {
       try{
-        const response = await fetch("http://localhost:3001/todos")
+        const response = await fetch(`${BACKEND_URL}/todos`)
         if ( !response.ok ){
           throw new Error(`HTTP error! Status: ${response.status}`)
         }
@@ -37,7 +39,7 @@ export default function Home() {
     }
 
     try{
-      const response = await fetch("http://localhost:3001/todos", {
+      const response = await fetch(`${BACKEND_URL}/todos`, {
         method: "POST",
         headers: {"Content-Type": "application/json"},
         body: JSON.stringify({
@@ -69,7 +71,7 @@ export default function Home() {
     })
 
     try{
-      const response = await fetch(`http://localhost:3001/todos/${id}`, {
+      const response = await fetch(`${BACKEND_URL}/todos/${id}`, {
         method: "PATCH",
         headers: {"Content-Type": "application/json"},
         body: JSON.stringify({
@@ -90,7 +92,7 @@ export default function Home() {
 
   async function handleSave(id: string, updatedTitle: string, updatedDesc: string){
     try{
-      const response = await fetch(`http://localhost:3001/todos/${id}`, {
+      const response = await fetch(`${BACKEND_URL}/todos/${id}`, {
         method: "PATCH",
         headers: {"Content-type": "application/json"},
         body: JSON.stringify({
@@ -123,7 +125,7 @@ export default function Home() {
     const remainingTodo = todos.filter((todo) => todo.id !== id)
 
     try{
-      const response = await fetch(`http://localhost:3001/todos/${id}`, {
+      const response = await fetch(`${BACKEND_URL}/todos/${id}`, {
         method: "DELETE"
       })
       if ( !response.ok ) {
