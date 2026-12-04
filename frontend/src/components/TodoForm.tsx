@@ -9,7 +9,7 @@ type TodoFormProps = {
 export default function TodoForm({title, setTitle, desc, setDesc, handleSubmit}: TodoFormProps){
     return(
         <form 
-            className="grid sm:grid-rows-2 grid-rows-3 grid-flow-col grid-cols-1 sm:grid-cols-2 sm:grid-cols-[minmax(0,1fr)_150px] gap-x-4 gap-y-2 rounded-2xl bg-[#EFEAE1] p-2 mb-10" 
+            className="grid sm:grid-rows-2 grid-rows-3 grid-flow-col grid-cols-1 sm:grid-cols-[minmax(0,1fr)_150px] gap-x-4 gap-y-2 rounded-2xl bg-[#EFEAE1] p-2 mb-10" 
             onSubmit={handleSubmit}
         >
             <input 
